@@ -34,10 +34,6 @@
   tags: datafeeder
   when: datafeeder.enabled
 
-- import_tasks: gn-cloud-searching.yml
-  tags: gn-cloud-searching
-  when: gn_cloud_searching.enabled
-
 - import_tasks: gn-ogc-api-records.yml
   tags: gn-ogc-api-records
   when: gn_ogc_api_records.enabled

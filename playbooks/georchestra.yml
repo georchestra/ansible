@@ -234,10 +234,6 @@
     #      pkg: georchestra-cas
     #      enabled: true
     #      port: 8980
-    gn_cloud_searching:
-      enabled: true
-      port: 8580
-      url: https://packages.georchestra.org/bot/wars/geonetwork-microservices/searching.jar
     gn_ogc_api_records:
       enabled: true
       port: 8880

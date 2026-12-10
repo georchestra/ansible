@@ -89,17 +89,12 @@ server {
 	rewrite ^/$	/datahub/home/search	redirect;
 {% endif %}
 
-{%if gn_cloud_searching.enabled %}
-	# rss
-	location ~ ^/geonetwork/srv/.../rss.search {
-		add_header Content-Type "application/rss+xml; charset=utf-8";
-		proxy_set_header Accept-Encoding "";
-		rewrite ^.*$ /portal/api/search/records/rss.search?f=rss? break;
-		proxy_pass http://localhost:{{ gn_cloud_searching.port }};
-	}
-{% endif %}
-
 {% if gn_ogc_api_records.enabled %}
+	# legacy rss
+	location ~ ^/geonetwork/srv/.../rss.search {
+		rewrite ^.*$ /ogc-api-records/collections/main/items?sortby=-createDate&f=rss permanent;
+	}
+
 	location /ogc-api-records {
 		proxy_set_header Host $host;
 {% if gn_ogc_api_records.timeout is defined %}
